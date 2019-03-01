@@ -1,4 +1,4 @@
-Relays allow you to relay chat and snitch alerts of a NameLayer group to discord.
+Relays allow you to relay chat and snitch alerts of a NameLayer group to discord. Only one relay may exist at once for a group.
 
 
 ## Creating a relay
@@ -97,9 +97,14 @@ The regex used to trigger @everyone pings in Discord. Any sub string of both cha
 Whether the relay is allowed to issue @here and @everyone pings. If set to false any existing @here and @everyone in messages/alerts will be removed. This includes both preexisting ones in snitch names or chat messages and the ones explicitly triggered via `hereFormat` or `everyoneFormat`. Additionally ensure that Kira has permissions to ping if your channel is in a private discord and you want it to ping. Must be `true` or `false`, defaults to `false`.
 
 
-## Setting a relays config
+#### Setting a relays config
 
 To change the config of a relay you need the permission `KIRA_MANAGE_CHANNEL` on the NameLayer group the relay is tied to. Assuming you have that you can run `setrelayconfig [groupName] [relayName]` to set the config for a relay. No specific permission for the relay config is required, all relay configs are public and may be used by anyone.
+
+
+## Deleting relays
+
+To delete a relay run the command `deleterelay [groupName]`. You will need the permission `KIRA_MANAGE_CHANNEL` on the group to do this.
 
 
 
