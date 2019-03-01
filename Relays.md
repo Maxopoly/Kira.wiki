@@ -1,0 +1,70 @@
+Relays allow you to relay chat and snitch alerts of a NameLayer group to discord.
+
+
+### Creating a relay
+
+To create a relay for a group you need the permission "KIRA_MANAGE_CHANNEL" for the group. By default only owners have this permission.
+
+#### In the official discord
+
+Run the command `linkdiscordchannel [groupName]` INGAME. A channel will be automatically created and all group members with the "READ_CHAT" permission will automatically be given access to it. You will be pinged in the channel once its creation has completed.
+
+#### For private discords
+Use the command `ìnvite` to obtain an invite which allows you to add Kira to your private discord. Give Kira access to the channel you want it to relay to including both read and write permissions. Run `createrelayhere [groupName]` in the channel you want Kira to relay to and a relay will be setup with a default configuration.
+
+
+### Configuring a relay
+
+Every relay has a configuration. A configuration may be used by as many relays as you want. A configuration called `default` is preprovided, new relays use it by default
+
+#### Creating a relay config
+
+Run the command `createrelayconfig [name]` to create a new relay config with the given name and default values
+
+
+#### Configuring a relay
+
+The current configuration for a relay can be displayed by running `relayconfig [name]`. It can be modified by commands following the pattern `relayconfig [name] [property] [value]` where value may also contain spaces and is just the remainder of the command. For example `relayconfig myconfig showsnitches false`.
+
+Configurable properties are:
+
+###### chatToDiscord
+
+Whether chat messages written in group chat ingame should be shown in Discord. Must be `true` or `false`, defaults to `true`.
+
+###### chatFromDiscord
+
+Whether chat messages written in Discord in the relay channel should be relayed to ingame. Must be `true` or `false`, defaults to `true`.
+
+###### showSnitches
+
+Whether snitch alerts of snitches on this group are shown in Discord. Must be `true` or `false`, defaults to `true`.
+
+###### timeFormat
+
+The format used for time stamps in snitch alerts and chat messages. See [here](https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html) under "Patterns for Formatting and Parsing" for detailed information on allowed patterns. The default time format is `HH:mm:ss`.
+
+###### chatFormat
+
+The format used when displaying group chat messages in Discord. This message is automatically populated with the values of the specific message by replacing the following specific identifiers:
+
+- `%PLAYER%` will be replaced with the name of the player who sent the message
+- `%MESSAGE%` will be replaced with the content of the message
+- `%GROUP%` will be replaced with the name of the group
+- `%TIME%` will be replaced with the current time according to the configured `timeFormat`
+
+The default chat format is `` `[%TIME%]`  `[%GROUP%]` **[%PLAYER%]** %MESSAGE%``
+
+###### snitchFormat
+
+The format used when displaying snitch alerts in Discord. This message is automatically populated with the values of the specific alert by replacing the following specific identifiers:
+
+- `%PLAYER%` will be replaced with the name of the player who hit the snitch
+- `%SNITCH%` will be replaced with the name of the snitch
+- `%GROUP%` will be replaced with the name of the group
+- `%TIME%` will be replaced with the current time according to the configured `timeFormat`
+- `%ACTION%` will be replaced with the configured string for what the player did (entering, logging in or logging out) as set in `loginString`, `logoutString` and `enterString`.
+
+The default snitch format is `` `[%TIME%]` `[%GROUP%]` **%PLAYER%** %ACTION% at %SNITCH% (%X%,%Y%,%Z%)``
+
+
