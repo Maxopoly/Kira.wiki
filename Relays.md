@@ -22,9 +22,9 @@ Every relay has a configuration. A configuration may be used by as many relays a
 Run the command `createrelayconfig [name]` to create a new relay config with the given name and default values
 
 
-#### Configuring a relay
+#### Editing a relay config
 
-The current configuration for a relay can be displayed by running `relayconfig [name]`. It can be modified by commands following the pattern `relayconfig [name] [property] [value]` where value may also contain spaces and is just the remainder of the command. For example `relayconfig myconfig showsnitches false`. Only the owner of a config can modify it, but anyone may view its values or use it.
+The current configuration for a relay can be displayed by running `relayconfig [name]`, this can be run by anyone for any relay config. It can be modified by commands following the pattern `relayconfig [name] [property] [value]` where value may also contain spaces and is just the remainder of the command. For example `relayconfig myconfig showsnitches false`. Only the owner of a config can modify it, but anyone may view its values or use it.
 
 Configurable properties are:
 
