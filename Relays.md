@@ -24,7 +24,7 @@ Run the command `createrelayconfig [name]` to create a new relay config with the
 
 #### Configuring a relay
 
-The current configuration for a relay can be displayed by running `relayconfig [name]`. It can be modified by commands following the pattern `relayconfig [name] [property] [value]` where value may also contain spaces and is just the remainder of the command. For example `relayconfig myconfig showsnitches false`.
+The current configuration for a relay can be displayed by running `relayconfig [name]`. It can be modified by commands following the pattern `relayconfig [name] [property] [value]` where value may also contain spaces and is just the remainder of the command. For example `relayconfig myconfig showsnitches false`. Only the owner of a config can modify it, but anyone may view its values or use it.
 
 Configurable properties are:
 
@@ -40,6 +40,10 @@ Whether chat messages written in Discord in the relay channel should be relayed 
 
 Whether snitch alerts of snitches on this group are shown in Discord. Must be `true` or `false`, defaults to `true`.
 
+###### deleteMessages
+
+Whether messages sent to this relays discord channel by members should be automatically deleted. Enabling this makes sense if you are relaying chat in both directions to avoid spamming your channel with duplicate messages. Ensure that Kira has the permission to delete messages if you want to use this! Must be `true` or `false`, defaults to `true`.
+
 ###### timeFormat
 
 The format used for time stamps in snitch alerts and chat messages. See [here](https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html) under "Patterns for Formatting and Parsing" for detailed information on allowed patterns. The default time format is `HH:mm:ss`.
@@ -53,7 +57,7 @@ The format used when displaying group chat messages in Discord. This message is 
 - `%GROUP%` will be replaced with the name of the group
 - `%TIME%` will be replaced with the current time according to the configured `timeFormat`
 
-The default chat format is `` `[%TIME%]`  `[%GROUP%]` **[%PLAYER%]** %MESSAGE%``
+Any string with less than 512 characters is allowed here, the default chat format is `` `[%TIME%]`  `[%GROUP%]` **[%PLAYER%]** %MESSAGE%``
 
 ###### snitchFormat
 
@@ -65,6 +69,37 @@ The format used when displaying snitch alerts in Discord. This message is automa
 - `%TIME%` will be replaced with the current time according to the configured `timeFormat`
 - `%ACTION%` will be replaced with the configured string for what the player did (entering, logging in or logging out) as set in `loginString`, `logoutString` and `enterString`.
 
-The default snitch format is `` `[%TIME%]` `[%GROUP%]` **%PLAYER%** %ACTION% at %SNITCH% (%X%,%Y%,%Z%)``
+Any string with less than 512 characters is allowed here, the default snitch format is `` `[%TIME%]` `[%GROUP%]` **%PLAYER%** %ACTION% at %SNITCH% (%X%,%Y%,%Z%)``
+
+###### loginString
+
+The format used to replace `%ACTION%` in snitch alerts if the player logged in next to the snitch. Accepts any string shorter than 256 characters and defaults to `logged in`.
+
+###### logoutString
+
+The format used to replace `%ACTION%` in snitch alerts if the player logged out next to the snitch. Accepts any string shorter than 256 characters and defaults to `logged out`.
+
+###### enterString
+
+The format used to replace `%ACTION%` in snitch alerts if the player entered the snitch range. Accepts any string shorter than 256 characters and defaults to `is`.
+
+###### hereFormat
+
+The regex used to trigger @here pings in Discord. Any sub string of both chat messages and snitch alerts post inserting values matching this regex will be replaced with an @here ping. See [here](https://docs.oracle.com/javase/8/docs/api/java/util/regex/Pattern.html) for the exact regex specification used and use [this](https://regex101.com/) to test your regexes. This parameter only accepts valid regexes and defaults to `@here`.
+
+###### everyoneFormat
+
+The regex used to trigger @everyone pings in Discord. Any sub string of both chat messages and snitch alerts post inserting values matching this regex will be replaced with an @everyone ping. See [here](https://docs.oracle.com/javase/8/docs/api/java/util/regex/Pattern.html) for the exact regex specification used and use [this](https://regex101.com/) to test your regexes. This parameter only accepts valid regexes and defaults to `@everyone`.
+
+
+###### shouldPing
+
+Whether the relay is allowed to issue @here and @everyone pings. If set to false any existing @here and @everyone in messages/alerts will be removed. This includes both preexisting ones in snitch names or chat messages and the ones explicitly triggered via `hereFormat` or `everyoneFormat`. Additionally ensure that Kira has permissions to ping if your channel is in a private discord and you want it to ping. Must be `true` or `false`, defaults to `false`.
+
+
+#### Setting a relays config
+
+To change the config of a relay you need the permission `KIRA_MANAGE_CHANNEL` on the NameLayer group the relay is tied to. Assuming you have that you can run `setrelayconfig [groupName] [relayName]` to set the config for a relay. No specific permission for the relay config is required, all relay configs are public and may be used by anyone.
+
 
 
