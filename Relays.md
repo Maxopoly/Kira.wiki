@@ -71,21 +71,45 @@ The format used when displaying snitch alerts in Discord. This message is automa
 
 Any string with less than 512 characters is allowed here, the default snitch format is `` `[%TIME%]` `[%GROUP%]` **%PLAYER%** %ACTION% at %SNITCH% (%X%,%Y%,%Z%)``
 
-###### loginString
+###### snitchloginmessage
 
 The format used to replace `%ACTION%` in snitch alerts if the player logged in next to the snitch. Accepts any string shorter than 256 characters and defaults to `logged in`.
 
-###### logoutString
+###### snitchlogoutmessage
 
 The format used to replace `%ACTION%` in snitch alerts if the player logged out next to the snitch. Accepts any string shorter than 256 characters and defaults to `logged out`.
 
-###### enterString
+###### snitchentermessage
 
 The format used to replace `%ACTION%` in snitch alerts if the player entered the snitch range. Accepts any string shorter than 256 characters and defaults to `is`.
 
 ###### hereFormat
 
 The regex used to trigger @here pings in Discord. Any sub string of both chat messages and snitch alerts post inserting values matching this regex will be replaced with an @here ping. See [here](https://docs.oracle.com/javase/8/docs/api/java/util/regex/Pattern.html) for the exact regex specification used and use [this](https://regex101.com/) to test your regexes. This parameter only accepts valid regexes and defaults to `@here`.
+
+###### skynetenabled
+
+Relays have the ability to broadcast all logins/logouts from the servers. This functionality is referred to as 'Skynet' in the following and can be toggled on/off using this setting. Must be `true` or `false`, defaults to `false`.
+
+
+###### skynetformat
+
+The format used when displaying Skynet messages in Discord. This message is automatically populated with the values of the specific message by replacing the following specific identifiers:
+
+- `%PLAYER%` will be replaced with the name of the player who logged in/out
+- `%TIME%` will be replaced with the current time according to the configured `timeFormat`
+- `%ACTION%` will be replaced with the configured string for what the player did (login/logout) 
+
+Any string with less than 512 characters is allowed here, the default Skynet format is `` `[%TIME%]` **%PLAYER%** %ACTION%``
+
+###### skynetloginformat
+
+The format used to replace `%ACTION%` in Skynet messages if the player logged in. Accepts any string shorter than 256 characters and defaults to `logged in`.
+
+###### skynetlogoutformat
+
+The format used to replace `%ACTION%` in Skynet messages if the player logged out. Accepts any string shorter than 256 characters and defaults to `logged out`.
+
 
 ###### everyoneFormat
 
