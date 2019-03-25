@@ -54,7 +54,7 @@ If the API token provided during authentication is valid, this will be the first
   "valid": true,
   "expires": 1553533645,
   "chats": ["!", "Hjaltland", "Maxopoly"],
-  "snitches": ["Hjaltland, Maxopoly"],
+  "snitches": ["Hjaltland", "Maxopoly"],
   "skynet": true
 }
 ```
