@@ -39,6 +39,7 @@ Sent if the API token provided during authentication is not valid. Kira will clo
 
 ```
 {
+  "type": "auth",
   "valid": false
 }
 ```
@@ -49,6 +50,7 @@ If the API token provided during authentication is valid, this will be the first
 
 ```
 {
+  "type": "auth",
   "valid": true,
   "expires": 1553533645,
   "chats": ["!", "Hjaltland", "Maxopoly"],
@@ -67,6 +69,92 @@ If the API token provided during authentication is valid, this will be the first
 
 
 
+#### Data
+
+There is only one message format for providing data:
+
+```
+{
+  "type": "data",
+  "group-messages": [...],
+  "snitch-alerts": [...],
+  "skynet": [...]
+}
+```
+
+Each of the three arrays contains JSON objects, which each describe one event. One of these JSON arrays may be missing entirely if no content is available for them. For example the `skynet` array will only be in the packet if the provided API token included skynet data and logins/logouts happened since the last update.
+
+All event JSONs include a UNIX timestamp field
+
+```
+{
+  "time": 1553533645
+}
+```
+
+##### Group message JSONS
+
+Can only be found within the `group-messages` JSON array in a data packet and describes one group chat message
+
+```
+{
+  "time": 1553533645,
+  "group": "Hjaltland",
+  "player": "Frensin",
+  "message": "Hello"
+}
+```
+
+`group` is the name of the group the message was sent to
+
+`player` is the name of the player who sent the message
+
+`message` is the message sent
 
 
+##### Snitch alert JSONS
 
+Can only be found within the `snitch-alerts` JSON array in a data packet and describes one snitch alert
+
+```
+{
+  "time": 1553533645,
+  "location": {
+    "x": 1000,
+    "y": 64,
+    "z": 1000,
+    "world": "world_the_end"
+  },
+  "group": "Hjaltland",
+  "player": "Frensin",
+  "name": "SecretBase",
+  "action": "ENTER"
+}
+```
+
+`location` is the location of the snitch
+
+`group` is the name of the group the snitch is broadcasting to
+
+`player` is the name of the player who hit the snitch
+
+`name` is the name of the snitch. May be an empty string if the snitch has no explicit name.
+
+`action` is one of the following: `ENTER`, `LOGIN` or `LOGOUT` and describes what the player did to cause this alert
+
+
+##### Skynet JSONs
+
+Can only be found within the `skynet` JSON array in a data packet and describes one skynet event
+
+```
+{
+  "time": 1553533645,
+  "player": "Frensin",
+  "action": "LOGIN"
+}
+```
+
+`player` is the name of the player who logged in/out
+
+`action` is either `LOGIN` or `LOGOUT` and describes what the player did
