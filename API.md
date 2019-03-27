@@ -7,18 +7,21 @@ To obtain an API token, run the command `apitoken` in Discord. It will generate 
 
 ## Connecting to Kira
 
-Kira has an open TCP socket at `mc.civclassic.com` on port `14314`. Upon connecting you are expected to provide the following payload:
+Kira has an open [web socket](https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API) at `mc.civclassic.com` on port `14314`. Upon connecting you are expected to provide the following payload:
 
 ```
 {
   "apiToken": "wdfhehscjgbneux",
   "applicationId": "maxopoly-website"
+  "apiVersion": 1
 }
 ```
 
 `apiToken` is the token you previously obtained from Kira on Discord
 
 `applicationId` is an identifier unique to your application. It should stay the same for the same application across all users, but may include version information and change with version changes of the application.
+
+`apiVersion` should always be the value specified here. It may be used to reject clients expecting an outdated version of the protocol.
 
 
 ## Packet format
@@ -119,16 +122,19 @@ Can only be found within the `snitch-alerts` JSON array in a data packet and des
 ```
 {
   "time": 1553533645,
-  "location": {
-    "x": 1000,
-    "y": 64,
-    "z": 1000,
-    "world": "world_the_end"
-  },
-  "group": "Hjaltland",
   "player": "Frensin",
-  "name": "SecretBase",
-  "action": "ENTER"
+  "action": "ENTER",
+  "snitch": {
+    "location": {
+      "x": 1000,
+      "y": 64,
+      "z": 1000,
+      "world": "world_the_end"
+    },
+    "name": "SecretBase",
+    "group": "Hjaltland",
+    "type": "ENTRY"
+  }
 }
 ```
 
@@ -141,6 +147,8 @@ Can only be found within the `snitch-alerts` JSON array in a data packet and des
 `name` is the name of the snitch. May be an empty string if the snitch has no explicit name.
 
 `action` is one of the following: `ENTER`, `LOGIN` or `LOGOUT` and describes what the player did to cause this alert
+
+`type` is either `LOGGING` or `ENTRY` and describes the type of snitch
 
 
 ##### Skynet JSONs
