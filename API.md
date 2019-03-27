@@ -11,6 +11,7 @@ Kira has an open [web socket](https://developer.mozilla.org/en-US/docs/Web/API/W
 
 ```
 {
+  "type": "auth",
   "apiToken": "wdfhehscjgbneux",
   "applicationId": "maxopoly-website"
   "apiVersion": 1
