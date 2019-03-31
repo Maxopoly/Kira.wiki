@@ -58,7 +58,7 @@ The format used when displaying group chat messages in Discord. This message is 
 - `%TIME%` will be replaced with the current time according to the configured `timeFormat`
 - `%PING%` will be replaced with the highest priority ping contained in the message or triggered via regex
 
-Any string with less than 512 characters is allowed here, the default chat format is `` `[%TIME%]`  `[%GROUP%]` **[%PLAYER%]** %MESSAGE%``
+Any string with less than 512 characters is allowed here, the default chat format is `` `[%TIME%]`  `[%GROUP%]` **[%PLAYER%]** %MESSAGE% %PING%``
 
 ###### snitchFormat
 
@@ -71,7 +71,7 @@ The format used when displaying snitch alerts in Discord. This message is automa
 - `%ACTION%` will be replaced with the configured string for what the player did (entering, logging in or logging out) as set in `loginString`, `logoutString` and `enterString`.
 - `%PING%` will be replaced with the highest priority ping contained in the message or triggered via regex
 
-Any string with less than 512 characters is allowed here, the default snitch format is `` `[%TIME%]` `[%GROUP%]` **%PLAYER%** %ACTION% at %SNITCH% (%X%,%Y%,%Z%)``
+Any string with less than 512 characters is allowed here, the default snitch format is `` `[%TIME%]` `[%GROUP%]` **%PLAYER%** %ACTION% at %SNITCH% (%X%,%Y%,%Z%) %PING%``
 
 ###### snitchloginmessage
 
