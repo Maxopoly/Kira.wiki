@@ -56,6 +56,7 @@ The format used when displaying group chat messages in Discord. This message is 
 - `%MESSAGE%` will be replaced with the content of the message
 - `%GROUP%` will be replaced with the name of the group
 - `%TIME%` will be replaced with the current time according to the configured `timeFormat`
+- `%PING%` will be replaced with the highest priority ping contained in the message or triggered via regex
 
 Any string with less than 512 characters is allowed here, the default chat format is `` `[%TIME%]`  `[%GROUP%]` **[%PLAYER%]** %MESSAGE%``
 
@@ -68,6 +69,7 @@ The format used when displaying snitch alerts in Discord. This message is automa
 - `%GROUP%` will be replaced with the name of the group
 - `%TIME%` will be replaced with the current time according to the configured `timeFormat`
 - `%ACTION%` will be replaced with the configured string for what the player did (entering, logging in or logging out) as set in `loginString`, `logoutString` and `enterString`.
+- `%PING%` will be replaced with the highest priority ping contained in the message or triggered via regex
 
 Any string with less than 512 characters is allowed here, the default snitch format is `` `[%TIME%]` `[%GROUP%]` **%PLAYER%** %ACTION% at %SNITCH% (%X%,%Y%,%Z%)``
 
@@ -85,7 +87,7 @@ The format used to replace `%ACTION%` in snitch alerts if the player entered the
 
 ###### hereFormat
 
-The regex used to trigger @here pings in Discord. Any sub string of both chat messages and snitch alerts post inserting values matching this regex will be replaced with an @here ping. See [here](https://docs.oracle.com/javase/8/docs/api/java/util/regex/Pattern.html) for the exact regex specification used and use [this](https://regex101.com/) to test your regexes. This parameter only accepts valid regexes and defaults to `@here`.
+The regex used to trigger @here pings in Discord. If any sub string of a chat message or a snitch alert post inserting values matches this regex, `%PING%` will be replaced with an @here ping. See [here](https://docs.oracle.com/javase/8/docs/api/java/util/regex/Pattern.html) for the exact regex specification used and use [this](https://regex101.com/) to test your regexes. This parameter only accepts valid regexes and defaults to `@here`.
 
 ###### skynetenabled
 
@@ -108,12 +110,12 @@ The format used to replace `%ACTION%` in Skynet messages if the player logged in
 
 ###### skynetlogoutformat
 
-The format used to replace `%ACTION%` in Skynet messages if the player logged out. Accepts any string shorter than 256 characters and defaults to `logged out`.
+The format used to replace `%ACTION%` in Skynet messages if the player logged out. Accepts any string shorter than 256 characters and defaults to `logged out`.yyyyyyyyyyyyyyyyyy
 
 
 ###### everyoneFormat
 
-The regex used to trigger @everyone pings in Discord. Any sub string of both chat messages and snitch alerts post inserting values matching this regex will be replaced with an @everyone ping. See [here](https://docs.oracle.com/javase/8/docs/api/java/util/regex/Pattern.html) for the exact regex specification used and use [this](https://regex101.com/) to test your regexes. This parameter only accepts valid regexes and defaults to `@everyone`.
+The regex used to trigger @everyone pings in Discord. If any sub string of a chat message or a snitch alert post inserting values matches this regex, `%PING%` will be replaced with an @everyone ping. See [here](https://docs.oracle.com/javase/8/docs/api/java/util/regex/Pattern.html) for the exact regex specification used and use [this](https://regex101.com/) to test your regexes. This parameter only accepts valid regexes and defaults to `@here`.
 
 
 ###### shouldPing
