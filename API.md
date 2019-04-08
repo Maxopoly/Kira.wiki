@@ -7,31 +7,26 @@ To obtain an API token, run the command `apitoken` in Discord. It will generate 
 
 ## Connecting to Kira
 
-Kira has an open [web socket](https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API) at `mc.civclassic.com` on port `14314`. Upon connecting you are expected to provide the following payload:
-
-```
-{
-  "type": "auth",
-  "apiToken": "wdfhehscjgbneux",
-  "applicationId": "maxopoly-website"
-  "apiVersion": 1
-}
-```
+Kira has an open [web socket](https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API) at `mc.civclassic.com` on port `14314`. Upon connecting you are expected to provide the following parameter in the http header:
 
 `apiToken` is the token you previously obtained from Kira on Discord
 
 `applicationId` is an identifier unique to your application. It should stay the same for the same application across all users, but may include version information and change with version changes of the application.
 
-`apiVersion` should always be the value specified here. It may be used to reject clients expecting an outdated version of the protocol.
+`apiVersion` should always be the value specified here, at the moment `1`. It may be used to reject clients expecting an outdated version of the protocol.
+
+Example values for the header could be:
+
+```
+  apiToken: wdfhehscjgbneux
+  applicationId: maxopoly-website
+  apiVersion: 1
+```
 
 
 ## Packet format
 
-All packets sent by Kira consist of a header and a body. 
-
-The header consists of the first 4 bytes of the packet and is a signed integer in [LSB](https://en.wikipedia.org/wiki/Bit_numbering#Least_significant_bit) order. It indicates the length of the body of the packet in bytes (not characters!).
-
-The body is UTF-8 encoded [JSON](https://json.org/)
+All packets sent by Kira are JSON. They all have a field called `type` which specifies their particular purpose.
 
 ## Packet list
 
