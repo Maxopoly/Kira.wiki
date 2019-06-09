@@ -7,7 +7,7 @@ To obtain an API token, run the command `apitoken` in Discord. It will generate 
 
 ## Connecting to Kira
 
-Kira has an open [web socket](https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API) at `mc.civclassic.com` on port `14314`. Upon connecting you are expected to provide the following parameter in the http header:
+Kira has an open [web socket](https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API) at `mc.civclassic.com` on port `14314`. You are expected to provide the following as URL parameters:
 
 `apiToken` is the token you previously obtained from Kira on Discord
 
@@ -15,13 +15,7 @@ Kira has an open [web socket](https://developer.mozilla.org/en-US/docs/Web/API/W
 
 `apiVersion` should always be the value specified here, at the moment `1`. It may be used to reject clients expecting an outdated version of the protocol.
 
-Example values for the header could be:
-
-```
-  apiToken: wdfhehscjgbneux
-  applicationId: maxopoly-website
-  apiVersion: 1
-```
+Example URL: `ws://mc.civclassic.com:14314?apiToken=wdfhehscjgbneux&applicationId=maxopoly-website&apiVersion=1`
 
 
 ## Packet format
@@ -65,7 +59,6 @@ If the API token provided during authentication is valid, this will be the first
 `snitches` is a JSON array containing the names of all groups Kira will send snitch alerts for
 
 `skynet` is a boolean value indicating whether skynet messages will be sent
-
 
 
 #### Data
