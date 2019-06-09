@@ -17,6 +17,8 @@ Kira has an open [web socket](https://developer.mozilla.org/en-US/docs/Web/API/W
 
 Example URL: `ws://mc.civclassic.com:14314?apiToken=wdfhehscjgbneux&applicationId=maxopoly-website&apiVersion=1`
 
+Note that parameter keys are case sensitive as per [RFC 3986](https://tools.ietf.org/html/rfc3986#page-11).
+
 
 ## Packet format
 
