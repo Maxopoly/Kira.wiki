@@ -58,7 +58,7 @@ If the API token provided during authentication is valid, this will be the first
 
 `snitches` is a JSON array containing the names of all groups Kira will send snitch alerts for
 
-`skynet` is a boolean value indicating whether skynet messages will be sent
+`skynet` is a boolean value indicating whether skynet messages and new player announcements will be sent
 
 
 #### Data
@@ -70,11 +70,12 @@ There is only one message format for providing data:
   "type": "data",
   "group-messages": [...],
   "snitch-alerts": [...],
-  "skynet": [...]
+  "skynet": [...],
+  "new-players": [...]
 }
 ```
 
-Each of the three arrays contains JSON objects, which each describe one event. One of these JSON arrays may be missing entirely if no content is available for them. For example the `skynet` array will only be in the packet if the provided API token included skynet data and logins/logouts happened since the last update.
+Each of the arrays contains JSON objects, which each describe one event. A JSON array may be missing entirely if no content is available for it. For example the `skynet` array will only be in the packet if the provided API token included skynet data and logins/logouts happened since the last update.
 
 All event JSONs include a UNIX timestamp field
 
@@ -155,3 +156,17 @@ Can only be found within the `skynet` JSON array in a data packet and describes 
 `player` is the name of the player who logged in/out
 
 `action` is either `LOGIN` or `LOGOUT` and describes what the player did
+
+
+##### New Player JSONs
+
+Can only be found within the `new-players` JSON array in a data packet and announces a new player logging in to the server for the first time.
+
+```
+{
+  "time": 1560123374,
+  "player": "Gjum"
+}
+```
+
+`player` is the name of the player who logged in for the first time.
