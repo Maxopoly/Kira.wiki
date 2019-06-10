@@ -112,6 +112,18 @@ The format used to replace `%ACTION%` in Skynet messages if the player logged in
 
 The format used to replace `%ACTION%` in Skynet messages if the player logged out. Accepts any string shorter than 256 characters and defaults to `logged out`.yyyyyyyyyyyyyyyyyy
 
+###### newPlayerEnabled
+
+Relays have the ability to broadcast when a new player first logs in to the server. This functionality can be toggled on/off using this setting. Must be `true` or `false`, defaults to `false`.
+
+###### newPlayerFormat
+
+The format used when displaying new player announcements in Discord. This message is automatically populated with the values of the specific message by replacing the following specific identifiers:
+
+- `%PLAYER%` will be replaced with the name of the player who logged in for the first time
+- `%TIME%` will be replaced with the current time according to the configured `timeFormat`
+
+Any string with less than 512 characters is allowed here, the default format is `` `[%TIME%]` **%PLAYER%** is brand new!``
 
 ###### everyoneFormat
 
