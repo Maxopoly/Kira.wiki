@@ -15,7 +15,7 @@ Kira has an open [web socket](https://developer.mozilla.org/en-US/docs/Web/API/W
 
 `apiVersion` should always be the value specified here, at the moment `1`. It may be used to reject clients expecting an outdated version of the protocol.
 
-Example URL: `ws://mc.civclassic.com:14314?apiToken=wdfhehscjgbneux&applicationId=maxopoly-website&apiVersion=1`
+Example URL: `wss://mc.civclassic.com:14314?apiToken=wdfhehscjgbneux&applicationId=maxopoly-website&apiVersion=1`
 
 Note that parameter keys are case sensitive as per [RFC 3986](https://tools.ietf.org/html/rfc3986#page-11).
 
