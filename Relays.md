@@ -110,7 +110,7 @@ The format used to replace `%ACTION%` in Skynet messages if the player logged in
 
 ###### skynetlogoutformat
 
-The format used to replace `%ACTION%` in Skynet messages if the player logged out. Accepts any string shorter than 256 characters and defaults to `logged out`.yyyyyyyyyyyyyyyyyy
+The format used to replace `%ACTION%` in Skynet messages if the player logged out. Accepts any string shorter than 256 characters and defaults to `logged out`.
 
 ###### newPlayerEnabled
 
