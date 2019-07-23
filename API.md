@@ -64,7 +64,7 @@ If the API token provided during authentication is valid, this will be the first
 
 #### New token
 
-Sent either in reply to explicitly requesting a new token [(with this packet)](https://github.com/Maxopoly/Kira/wiki/API#new-token) or when the server shuts down. The received token can be used to reconnect after the connection has been interrupted and will retain all permissions and configurations of the current session upon reconnecting.
+Sent either in reply to explicitly requesting a new token [(with this packet)](https://github.com/Maxopoly/Kira/wiki/API#new-token-1) or when the server shuts down. The received token can be used to reconnect after the connection has been interrupted and will retain all permissions and configurations of the current session upon reconnecting.
 
 ```
 {
