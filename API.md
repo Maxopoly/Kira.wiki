@@ -197,7 +197,7 @@ The following is a list of all packets you can send to Kira
 
 #### New token
 
-Allows you to request a new token, which can be used to reconnect with the same permissions after restarting your client. In response to this the server will send TODO, flush out any remaining data and then close the connection.
+Allows you to request a new token, which can be used to reconnect with the same permissions after restarting your client. In response to this the server will send [this packet](https://github.com/Maxopoly/Kira/wiki/API#new-token), flush out any remaining data and then close the connection.
 
 ```
 {
