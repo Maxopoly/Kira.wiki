@@ -22,7 +22,7 @@ Note that parameter keys are case sensitive as per [RFC 3986](https://tools.ietf
 
 ## Packet format
 
-All packets sent by Kira are JSON. They all have a field called `type` which specifies their particular purpose.
+All packets sent by and to Kira are JSON. They all have a field called `type` which specifies their particular purpose.
 
 ## Receivable packet list
 
@@ -61,6 +61,23 @@ If the API token provided during authentication is valid, this will be the first
 `snitches` is a JSON array containing the names of all groups Kira will send snitch alerts for
 
 `skynet` is a boolean value indicating whether skynet messages and new player announcements will be sent
+
+#### New token
+
+Sent either in reply to explicitly requesting a new token [(with this packet)](https://github.com/Maxopoly/Kira/wiki/API#new-token) or when the server shuts down. The received token can be used to reconnect after the connection has been interrupted and will retain all permissions and configurations of the current session upon reconnecting.
+
+```
+{
+  "type": "new-token",
+  "secret": "squidsAreReallyCoolAnimals",
+  "expires": 1349333576093
+}
+```
+
+`secret` is the API token which can be used for reconnecting
+
+`expires` is a [UNIX time stamp](https://en.wikipedia.org/wiki/Unix_time) indicating when the provided token will expire, at which point Kira will stop sending data. If the provided token does not expire, `expires` will be set to `-1`
+
 
 
 #### Data
