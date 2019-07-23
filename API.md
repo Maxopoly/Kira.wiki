@@ -24,7 +24,7 @@ Note that parameter keys are case sensitive as per [RFC 3986](https://tools.ietf
 
 All packets sent by Kira are JSON. They all have a field called `type` which specifies their particular purpose.
 
-## Packet list
+## Receivable packet list
 
 The following is a list of all packets Kira can send to you
 
@@ -172,3 +172,18 @@ Can only be found within the `new-players` JSON array in a data packet and annou
 ```
 
 `player` is the name of the player who logged in for the first time.
+
+
+## Sendable packet list
+
+The following is a list of all packets you can send to Kira
+
+#### New token
+
+Allows you to request a new token, which can be used to reconnect with the same permissions after restarting your client. In response to this the server will send TODO, flush out any remaining data and then close the connection.
+
+```
+{
+  "type": "new-token"
+}
+```
