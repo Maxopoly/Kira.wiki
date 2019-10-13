@@ -78,7 +78,21 @@ Sent either in reply to explicitly requesting a new token [(with this packet)](h
 
 `expires` is a [UNIX time stamp](https://en.wikipedia.org/wiki/Unix_time) indicating when the provided token will expire, at which point Kira will stop sending data. If the provided token does not expire, `expires` will be set to `-1`
 
+### In-game Response
 
+Sent as a response to running a command using [this packet](https://github.com/Maxopoly/Kira/wiki/API#ingame-response1)
+
+```
+{
+  "type": "ingame-response",
+  "identifier": "UNIQUE_IDENTIFIER",
+  "response": "§aThe invitation has been sent."
+}
+```
+
+`identifier` is a unique identifying string which is used to identify which command the reponse is about.
+
+`response` is a string representing the response to a command with the matching `identifer`.
 
 #### Data
 
@@ -202,5 +216,18 @@ Allows you to request a new token, which can be used to reconnect with the same 
 ```
 {
   "type": "new-token"
+}
+```
+
+### In-game command
+
+Allows you to run an in-game command as the current session user.
+In response to this the server will send [this packet](https://github.com/Maxopoly/Kira/wiki/API#ingame-response).
+
+```
+{
+  "type": "in-game",
+  "identifer": "UNIQUE_IDENTIFIER",
+  "command": "nlip SuperSecretSnitchGroup Mickale"
 }
 ```
