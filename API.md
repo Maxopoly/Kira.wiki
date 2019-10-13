@@ -80,7 +80,7 @@ Sent either in reply to explicitly requesting a new token [(with this packet)](h
 
 ### In-game Response
 
-Sent as a response to running a command using [this packet](https://github.com/Maxopoly/Kira/wiki/API#ingame-response1)
+Sent as a response to running a command using [this packet](https://github.com/Maxopoly/Kira/wiki/API#in-game-command)
 
 ```
 {
@@ -222,7 +222,7 @@ Allows you to request a new token, which can be used to reconnect with the same 
 ### In-game command
 
 Allows you to run an in-game command as the current session user.
-In response to this the server will send [this packet](https://github.com/Maxopoly/Kira/wiki/API#ingame-response).
+In response to this the server will send [this packet](https://github.com/Maxopoly/Kira/wiki/API#in-game-response).
 
 ```
 {
