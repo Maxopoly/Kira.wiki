@@ -227,7 +227,7 @@ In response to this the server will send [this packet](https://github.com/Maxopo
 ```
 {
   "type": "in-game",
-  "id": "UNIQUE_IDENTIFIER",
+  "identifier": "UNIQUE_IDENTIFIER",
   "command": "nlip SuperSecretSnitchGroup Mickale"
 }
 ```
